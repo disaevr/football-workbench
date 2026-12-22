@@ -276,21 +276,27 @@
     }
     .fab:active { transform: scale(0.95); }
 
-    /* Mobile Bottom Tab Bar */
+    /* Mobile Bottom Tab Bar (5-slot native iOS style with center + button) */
     .mobile-nav {
       display: none;
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-      background: rgba(11, 16, 26, 0.96); backdrop-filter: blur(14px);
+      background: rgba(11, 16, 26, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--border);
-      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
-      grid-template-columns: repeat(4, 1fr); gap: 4px;
+      padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr); gap: 2px; align-items: center;
     }
     .mnav-btn {
-      background: transparent; border: none; color: var(--muted); font-size: 11px; font-weight: 700;
-      padding: 6px 4px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+      background: transparent; border: none; color: var(--muted); font-size: 10.5px; font-weight: 700;
+      padding: 6px 2px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
     }
     .mnav-btn .ico { font-size: 18px; line-height: 1; }
     .mnav-btn.active { color: var(--gold); background: rgba(245, 158, 11, 0.12); }
+    .mnav-add {
+      background: linear-gradient(135deg, #f59e0b, #f97316); color: #090d14 !important;
+      border-radius: 12px; padding: 7px 4px; font-weight: 800;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+    .mnav-add .ico { font-size: 16px; }
 
     /* Modal / Slide-Up Drawer */
     .modal-mask {
@@ -321,17 +327,55 @@
     .toast.show { opacity: 1; }
     .hidden { display: none !important; }
 
+    .modal-grab {
+      width: 38px; height: 4px; border-radius: 999px; background: rgba(148, 163, 184, 0.35);
+      margin: -6px auto 4px; display: none;
+    }
+
     @media (max-width: 768px) {
-      .wrap { padding: calc(14px + env(safe-area-inset-top)) 12px calc(118px + env(safe-area-inset-bottom)); }
+      .wrap { padding: calc(12px + env(safe-area-inset-top)) 14px calc(88px + env(safe-area-inset-bottom)); }
+      .topbar { gap: 10px; padding-bottom: 12px; margin-bottom: 12px; }
+      .brand-title { font-size: 18px; }
+      .brand-sub { font-size: 11.5px; }
+      .controls {
+        width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 8px;
+      }
+      .controls select { width: 100%; font-size: 15px; }
+      .controls input[type="search"] { grid-column: 1 / -1; width: 100%; font-size: 16px; }
+      .controls .btn { white-space: nowrap; padding: 8px 13px; }
+      select, input[type="text"], textarea { font-size: 16px; }
+
       .tabs { display: none; }
+      .nav-strip { margin-bottom: 14px; }
+      .kpi-row { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .kpi { justify-content: space-between; padding: 8px 11px; font-size: 12px; }
+
+      .eyebrow { gap: 6px; }
+      #headlineMini { display: none; }
+      .filter-bar { width: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+      .filter-bar::-webkit-scrollbar { display: none; }
+      .chip { flex-shrink: 0; padding: 6px 12px; font-size: 12px; }
+
+      .hero-card { padding: 16px; border-radius: 16px; margin-bottom: 18px; }
+      .hero-title { font-size: 18.5px; }
+      .hero-hook { padding: 11px 13px; }
+      .hero-hook p { font-size: 14px; }
+      .hero-footer { flex-direction: column; align-items: stretch; gap: 10px; }
+      .hero-footer > div:last-child { display: grid !important; grid-template-columns: auto 1fr; gap: 8px; width: 100%; }
+      .btn-hero { width: 100%; padding: 10px 14px; }
+
+      #sideHistoryPanel { display: none; }
+      .fab { display: none; }
       .mobile-nav { display: grid; }
-      .fab { bottom: calc(74px + env(safe-area-inset-bottom)); right: 14px; padding: 10px 15px; font-size: 13px; }
-      .hero-card { padding: 16px; }
-      .hero-title { font-size: 19px; }
-      .hero-hook p { font-size: 14.5px; }
-      input[type="search"] { width: 100%; }
-      .controls { width: 100%; }
-      .controls select { flex: 1; }
+
+      .modal-mask { padding: 0; align-items: flex-end; }
+      .modal-sheet {
+        max-width: 100%; max-height: 88vh; border-radius: 20px 20px 0 0;
+        border-left: none; border-right: none; border-bottom: none;
+        padding: 16px 16px calc(22px + env(safe-area-inset-bottom));
+      }
+      .modal-grab { display: block; }
+      .toast { font-size: 12.5px; max-width: 90vw; white-space: normal; text-align: center; }
     }
   </style>
 </head>
@@ -348,8 +392,8 @@
       </div>
       <div class="controls">
         <select id="dateSelect" title="切换历史简报日期"></select>
-        <input type="search" id="searchInput" placeholder="搜球队 / 人物 / 关键词..." />
         <button class="btn" onclick="hardRefresh()" title="强制拉取最新数据">🔄 刷新</button>
+        <input type="search" id="searchInput" placeholder="搜球队 / 人物 / 关键词..." />
       </div>
     </div>
 
@@ -440,10 +484,11 @@
   <!-- Floating Add Idea Button -->
   <button class="fab" onclick="openIdeaModal()">➕ 记灵感</button>
 
-  <!-- Mobile Bottom Navigation -->
+  <!-- Mobile Bottom Navigation (5-slot native iOS bar, zero FAB overlap!) -->
   <nav class="mobile-nav">
     <button class="mnav-btn active" data-tab="desk" onclick="switchTab('desk')"><span class="ico">🎯</span>作战台</button>
     <button class="mnav-btn" data-tab="history" onclick="switchTab('history')"><span class="ico">📅</span>历史</button>
+    <button class="mnav-btn mnav-add" onclick="openIdeaModal()"><span class="ico">➕</span>记灵感</button>
     <button class="mnav-btn" data-tab="plan" onclick="switchTab('plan')"><span class="ico">📋</span>排期</button>
     <button class="mnav-btn" data-tab="watchlist" onclick="switchTab('watchlist')"><span class="ico">⚙️</span>配置</button>
   </nav>
@@ -589,7 +634,7 @@
     }
 
     function openModal(html) {
-      document.getElementById('modalSheet').innerHTML = html;
+      document.getElementById('modalSheet').innerHTML = '<div class="modal-grab"></div>' + html;
       document.getElementById('modalMask').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
