@@ -1,0 +1,19 @@
+{
+  "name": "绿茵聊球 · 专属选题作战台",
+  "short_name": "绿茵作战台",
+  "description": "每日 08:00 云端自动更新足球热点雷达、未来 7 天历史预警与 4 大栏目排期看板",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090d14",
+  "theme_color": "#090d14",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
