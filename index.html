@@ -2,8 +2,16 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>绿茵聊球 · 专属选题作战台</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <meta name="theme-color" content="#090d14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="绿茵作战台" />
   <style>
     :root {
       --bg: #090d14;
@@ -33,7 +41,7 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1360px; margin: 0 auto; padding: 20px 24px 64px; }
+.wrap { max-width: 1360px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top)) 24px calc(64px + env(safe-area-inset-bottom)); }
 
     /* Top Bar */
     .topbar {
