@@ -16,7 +16,6 @@
       --text-2: #cbd5e1;
       --muted: #8496ae;
       --gold: #f59e0b;
-      --gold-soft: rgba(245, 158, 11, 0.14);
       --red: #ef4444;
       --cyan: #06b6d4;
       --orange: #f97316;
@@ -34,15 +33,6 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    @media (max-width: 640px) {
-      .wrap { padding: 14px 12px 48px; }
-      .hero-card { padding: 16px; }
-      .hero-title { font-size: 19px; }
-      .hero-hook p { font-size: 14px; }
-      input[type="search"] { width: 100%; }
-      .controls { width: 100%; }
-      .controls select { flex: 1; }
-    }
     .wrap { max-width: 1360px; margin: 0 auto; padding: 20px 24px 64px; }
 
     /* Top Bar */
@@ -58,12 +48,12 @@
     }
     .brand-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
     .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    select, input[type="search"] {
+    select, input[type="search"], input[type="text"] {
       background: var(--surface); color: var(--text); border: 1px solid var(--border);
       border-radius: 9px; padding: 7px 12px; font-size: 13px; outline: none;
     }
     input[type="search"] { width: 220px; }
-    select:focus, input[type="search"]:focus { border-color: var(--gold); }
+    select:focus, input:focus { border-color: var(--gold); }
 
     /* Nav Tabs + KPI Strip */
     .nav-strip {
@@ -89,18 +79,15 @@
     .desk-layout {
       display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(300px, 1fr); gap: 22px; align-items: start;
     }
-    @media (max-width: 1020px) {
-      .desk-layout { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1020px) { .desk-layout { grid-template-columns: 1fr; } }
 
     .eyebrow {
       font-size: 11.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
 
-    /* HERO CARD (PRIMARY FOCUS) */
+    /* HERO CARD */
     .hero-card {
-      position: relative;
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(17, 24, 39, 0.98) 42%, rgba(23, 33, 51, 0.96) 100%);
       border: 1px solid rgba(245, 158, 11, 0.45);
       border-radius: 18px; padding: 24px 26px; margin-bottom: 24px;
@@ -108,12 +95,8 @@
     }
     .hero-card.status-picked { border-color: var(--green); }
     .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    .hero-kicker {
-      display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: var(--gold);
-    }
-    .badge {
-      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; color: #090d14; display: inline-block;
-    }
+    .hero-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: var(--gold); }
+    .badge { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; color: #090d14; display: inline-block; }
     .stars { color: var(--gold); font-size: 14px; letter-spacing: 1.5px; }
     .hero-title { font-size: 23px; font-weight: 800; line-height: 1.32; color: #fff; margin-bottom: 12px; }
     .hero-hook {
@@ -122,15 +105,13 @@
     }
     .hero-hook .lbl { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 0.6px; margin-bottom: 4px; display: block; }
     .hero-hook p { font-size: 15.5px; font-weight: 600; color: #fef3c7; line-height: 1.5; }
-    .hero-meta {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;
-    }
+    .hero-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
     @media (max-width: 720px) { .hero-meta { grid-template-columns: 1fr; } }
     .meta-box {
       background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-soft);
       border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--text-2);
     }
-    .meta-box strong { color: #fff; display: block; font-size: 11.5px; margin-bottom: 3px; color: var(--muted); }
+    .meta-box strong { display: block; font-size: 11.5px; margin-bottom: 3px; color: var(--muted); }
     .hero-footer {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
       padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -144,7 +125,7 @@
     }
     .chip.active { color: #fff; background: var(--surface-3); border-color: #64748b; }
 
-    /* SECONDARY TOPIC CARDS (2-Column Compact Grid) */
+    /* SECONDARY TOPIC CARDS */
     .sub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     @media (max-width: 780px) { .sub-grid { grid-template-columns: 1fr; } }
 
@@ -169,17 +150,19 @@
       display: flex; flex-direction: column; gap: 6px; color: var(--text-2);
     }
     .tags { display: flex; gap: 5px; flex-wrap: wrap; }
-    .tag { font-size: 11px; color: var(--muted); background: var(--surface-2); padding: 2px 7px; border-radius: 5px; }
+    .tag {
+      font-size: 11px; color: var(--muted); background: var(--surface-2); padding: 2px 7px; border-radius: 5px;
+      cursor: pointer; border: 1px solid transparent;
+    }
+    .tag:hover { color: #fff; border-color: var(--border); }
     .card-actions {
       margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.05);
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
     }
 
-    /* RIGHT SIDEBAR (TERTIARY / ALWAYS-ON CONTEXT) */
+    /* RIGHT SIDEBAR */
     .sidebar { display: flex; flex-direction: column; gap: 18px; }
-    .side-panel {
-      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 14px; padding: 16px;
-    }
+    .side-panel { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 14px; padding: 16px; }
     .side-title {
       font-size: 13.5px; font-weight: 800; color: #fff; margin-bottom: 12px;
       display: flex; justify-content: space-between; align-items: center;
@@ -198,13 +181,12 @@
     .tl-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 2px; }
 
     .week-mini-item {
-      display: flex; align-items: flex-start; gap: 8px; padding: 8px 0;
+      display: flex; flex-direction: column; gap: 6px; padding: 10px 0;
       border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 12.5px;
     }
     .week-mini-item:last-child { border-bottom: none; }
-    .day-pill {
-      flex-shrink: 0; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 5px; color: #090d14;
-    }
+    .week-mini-top { display: flex; align-items: flex-start; gap: 8px; }
+    .day-pill { flex-shrink: 0; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 5px; color: #090d14; }
 
     /* Buttons */
     .btn {
@@ -222,29 +204,60 @@
     .btn-xs { font-size: 11px; padding: 3px 8px; border-radius: 6px; }
     .btn-pick.on { background: rgba(16, 185, 129, 0.2); border-color: var(--green); color: #34d399; }
 
+    .st-todo { background: var(--surface-2); color: var(--muted); }
+    .st-doing { background: rgba(245, 158, 11, 0.2); border-color: var(--gold); color: #fcd34d; }
+    .st-done { background: rgba(16, 185, 129, 0.2); border-color: var(--green); color: #34d399; }
+
     /* Plan & Watchlist Tabs */
-    .section-title { font-size: 16px; font-weight: 800; margin: 20px 0 12px; }
+    .section-title { font-size: 16px; font-weight: 800; margin: 20px 0 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .section-hint { font-size: 12px; font-weight: 500; color: var(--muted); }
     .cols-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-bottom: 20px; }
-    .col-card { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px; border-top: 3px solid var(--gold); }
-    .col-card h4 { font-size: 15px; margin-bottom: 4px; }
+    .col-card {
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px;
+      border-top: 3px solid var(--gold); cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    }
+    .col-card:hover { transform: translateY(-2px); border-color: #475569; }
+    .col-card h4 { font-size: 15px; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
     .col-card .meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    .kanban { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .kanban { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
     .lane { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 14px; padding: 15px; }
     .lane h4 { font-size: 13.5px; margin-bottom: 10px; display: flex; justify-content: space-between; }
-    .lane-item { background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 9px; padding: 9px 11px; margin-bottom: 8px; font-size: 13px; }
-    .lane-item .sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .lane-item {
+      background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 9px; font-size: 13px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .lane-item.done-item { opacity: 0.6; }
+    .lane-item .sub { font-size: 11.5px; color: var(--muted); }
+    .lane-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 2px; }
+
     .watch-box { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
-    .watch-box h4 { font-size: 14.5px; margin-bottom: 10px; }
+    .watch-box h4 { font-size: 14.5px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
     .watch-pills { display: flex; flex-wrap: wrap; gap: 7px; }
-    .watch-pill { background: var(--surface-2); border: 1px solid var(--border); padding: 4px 11px; border-radius: 999px; font-size: 12.5px; }
+    .watch-pill {
+      background: var(--surface-2); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px;
+      font-size: 12.5px; color: var(--text); cursor: pointer; transition: all 0.15s;
+    }
+    .watch-pill:hover { border-color: var(--cyan); color: #67e8f9; background: var(--surface-3); }
+    .watch-builder { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .watch-builder input { flex: 1; min-width: 220px; }
 
     .toast {
       position: fixed; bottom: 24px; right: 24px; background: #10b981; color: #052e16;
       padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 800;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.5); opacity: 0; pointer-events: none; transition: opacity 0.2s;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5); opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 99;
     }
     .toast.show { opacity: 1; }
     .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 14px 12px 48px; }
+      .hero-card { padding: 16px; }
+      .hero-title { font-size: 19px; }
+      .hero-hook p { font-size: 14px; }
+      input[type="search"] { width: 100%; }
+      .controls { width: 100%; }
+      .controls select { flex: 1; }
+    }
   </style>
 </head>
 <body>
@@ -254,7 +267,7 @@
       <div>
         <div class="brand-row">
           <div class="brand-title">⚽ 绿茵聊球 · 选题作战台</div>
-          <span class="status-pill" id="scheduleBadge">每日 08:30 自动巡航</span>
+          <span class="status-pill" id="scheduleBadge">每天 08:00 云端自动巡航</span>
         </div>
         <div class="brand-sub" id="metaSub">加载中...</div>
       </div>
@@ -274,7 +287,7 @@
       <div class="kpi-row" id="kpiRow"></div>
     </div>
 
-    <!-- TAB 1: EDITORIAL DESK (PRIMARY + SECONDARY HIERARCHY) -->
+    <!-- TAB 1: EDITORIAL DESK -->
     <section id="tab-desk">
       <div class="desk-layout">
         <!-- LEFT PRIMARY COLUMN -->
@@ -300,7 +313,7 @@
           </div>
 
           <div class="side-panel">
-            <div class="side-title">📌 本周排期速览 <span>3–4 更节奏</span></div>
+            <div class="side-title">📌 本周排期速览 <span>点状态可切换</span></div>
             <div id="sideWeekPlan"></div>
           </div>
         </aside>
@@ -309,11 +322,22 @@
 
     <!-- TAB 2: FULL PLAN & KANBAN -->
     <section id="tab-plan" class="hidden">
-      <div class="section-title">🎯 4 大固定栏目矩阵</div>
+      <div class="section-title">
+        <span>🎯 4 大固定栏目矩阵</span>
+        <span class="section-hint">点击任意栏目，直接筛选该栏目的今日选题</span>
+      </div>
       <div class="cols-grid" id="columnsMatrix"></div>
-      <div class="section-title">📦 存货与进度看板</div>
+
+      <div class="section-title">
+        <span>📦 存货与进度看板</span>
+        <span class="section-hint">点击按钮可直接复制改稿/发布指令或更新状态</span>
+      </div>
       <div class="kanban" id="statusKanban"></div>
-      <div class="section-title">🗓️ 未来 4 周完整排期</div>
+
+      <div class="section-title">
+        <span>🗓️ 未来 4 周完整排期</span>
+        <span class="section-hint">每期均可切换「待写 / 制作中 / 已发」并一键复制开稿指令</span>
+      </div>
       <div class="kanban" id="weeksGrid"></div>
     </section>
 
@@ -329,42 +353,111 @@
   <script>
     const D = window.WORKBENCH_DATA;
     const colMap = Object.fromEntries(D.columns.map(c => [c.id, c]));
+    const promptRegistry = {};
     let activeTab = 'desk';
     let activeColFilter = 'all';
     let currentBriefingIdx = 0;
     let searchQuery = '';
 
     const STORAGE_KEY = 'football_workbench_topic_states_v1';
+    const PLAN_KEY = 'football_workbench_plan_states_v1';
     const states = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    const planStates = JSON.parse(localStorage.getItem(PLAN_KEY) || '{}');
+
+    function registerPrompt(key, text) { promptRegistry[key] = text; return key; }
+
     function saveState(id, val) {
       if (states[id] === val) delete states[id]; else states[id] = val;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(states));
       renderDesk();
     }
 
+    function cyclePlanState(id) {
+      const order = ['todo', 'doing', 'done'];
+      const cur = planStates[id] || 'todo';
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      planStates[id] = next;
+      localStorage.setItem(PLAN_KEY, JSON.stringify(planStates));
+      renderDesk();
+      renderPlan();
+    }
+
+    function planStateBadge(id) {
+      const s = planStates[id] || 'todo';
+      if (s === 'doing') return { cls: 'st-doing', label: '✍️ 制作中' };
+      if (s === 'done') return { cls: 'st-done', label: '✅ 已发布' };
+      return { cls: 'st-todo', label: '⏳ 待写' };
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg; t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2300);
+      setTimeout(() => t.classList.remove('show'), 2400);
     }
 
-    function copyText(text) {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(() => showToast('✅ 开稿指令已复制！直接粘回对话即可起稿'));
+    function copyByKey(key) {
+      const text = promptRegistry[key] || '';
+      if (!text) return;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast('✅ 开稿指令已复制！直接粘回对话即可起稿')).catch(() => fallbackCopy(text));
       } else {
-        const ta = document.createElement('textarea');
-        ta.value = text; document.body.appendChild(ta); ta.select();
-        document.execCommand('copy'); document.body.removeChild(ta);
-        showToast('✅ 开稿指令已复制！直接粘回对话即可起稿');
+        fallbackCopy(text);
       }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('✅ 开稿指令已复制！直接粘回对话即可起稿'); }
+      catch (e) { showToast('复制失败，请手动长按复制'); }
+      document.body.removeChild(ta);
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      ['desk', 'plan', 'watchlist'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+      });
+    }
+
+    function jumpToColumn(colId) {
+      activeColFilter = colId;
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      renderFilters();
+      renderDesk();
+      switchTab('desk');
+      showToast(`已筛选栏目：${(colMap[colId] || {}).name || '全部'}`);
+    }
+
+    function jumpSearch(keyword) {
+      activeColFilter = 'all';
+      searchQuery = keyword.toLowerCase();
+      document.getElementById('searchInput').value = keyword;
+      renderFilters();
+      renderDesk();
+      switchTab('desk');
+      showToast(`已搜索「${keyword}」相关选题`);
+    }
+
+    function copyWatchUpdate(action) {
+      const inp = document.getElementById('watchInput');
+      const val = (inp ? inp.value.trim() : '');
+      if (!val) { showToast('请先输入想增删的球队、人物或话题关键词'); return; }
+      const verb = action === 'add' ? '新增重点关注' : '移除/降低关注';
+      const cmd = `请帮我更新 GitHub 仓库 disaevr/football-workbench 里的 watchlist.json：${verb}「${val}」，同步更新本地 workbench/watchlist.json，让明天早上 8:00 的云端定时巡航生效。`;
+      registerPrompt('watch-update', cmd);
+      copyByKey('watch-update');
     }
 
     function renderStars(n) { return '★'.repeat(n) + '☆'.repeat(5 - n); }
     function matchesSearch(obj) { return !searchQuery || JSON.stringify(obj).toLowerCase().includes(searchQuery); }
 
     function init() {
-      document.getElementById('scheduleBadge').textContent = D.meta.scheduleText;
-      document.getElementById('metaSub').textContent = `最近更新：${D.meta.lastUpdated} ｜ 每日 08:30 云端巡航自动更新 ｜ 零涉赌红线已开启`;
+      document.getElementById('scheduleBadge').textContent = '每天 08:00 云端自动巡航（GMT+8）';
+      document.getElementById('metaSub').textContent = `最近更新：${D.meta.lastUpdated} ｜ 云端自动同步 GitHub Pages ｜ 零涉赌红线已开启`;
 
       const sel = document.getElementById('dateSelect');
       sel.innerHTML = D.dailyBriefings.map((b, i) => `<option value="${i}">简报：${b.date}</option>`).join('');
@@ -376,13 +469,7 @@
       });
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeTab = btn.dataset.tab;
-          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
-          ['desk', 'plan', 'watchlist'].forEach(t => {
-            document.getElementById('tab-' + t).classList.toggle('hidden', t !== activeTab);
-          });
-        });
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
       renderFilters();
@@ -415,7 +502,6 @@
       `;
       document.getElementById('headlineMini').textContent = b.headline;
 
-      // Sort topics by stars desc, picked first
       const sorted = [...b.hotTopics].sort((a, z) => {
         const pa = states[a.id] === 'picked' ? 1 : 0;
         const pz = states[z.id] === 'picked' ? 1 : 0;
@@ -427,12 +513,13 @@
       const subEl = document.getElementById('subGrid');
 
       if (!sorted.length) {
-        heroEl.innerHTML = `<div class="side-panel" style="color:var(--muted);margin-bottom:18px;">当前筛选下暂无匹配选题</div>`;
+        heroEl.innerHTML = `<div class="side-panel" style="color:var(--muted);margin-bottom:18px;">当前筛选下暂无匹配选题（<button class="btn btn-xs" onclick="jumpToColumn('all')">重置筛选</button>）</div>`;
         subEl.innerHTML = '';
       } else {
         const hero = sorted[0];
         const heroCol = colMap[hero.columnId] || { name: hero.columnId, color: '#f59e0b' };
         const hst = states[hero.id] || '';
+        const heroKey = registerPrompt('p-' + hero.id, hero.prompt);
         heroEl.innerHTML = `
           <div class="hero-card ${hst === 'picked' ? 'status-picked' : ''}">
             <div class="hero-top">
@@ -452,10 +539,10 @@
               <div class="meta-box"><strong>为什么最值得拍</strong>${hero.whyViral}</div>
             </div>
             <div class="hero-footer">
-              <div class="tags">${hero.tags.map(tg => `<span class="tag">#${tg}</span>`).join('')}</div>
+              <div class="tags">${hero.tags.map(tg => `<span class="tag" onclick="jumpSearch('${tg.replace(/'/g, '')}')">#${tg}</span>`).join('')}</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button class="btn btn-pick ${hst === 'picked' ? 'on' : ''}" onclick="saveState('${hero.id}','picked')">${hst === 'picked' ? '✅ 已锁定要拍' : '☆ 锁定要拍'}</button>
-                <button class="btn btn-hero" onclick='copyText(${JSON.stringify(hero.prompt)})'>📋 一键复制开稿指令</button>
+                <button class="btn btn-hero" onclick="copyByKey('${heroKey}')">📋 一键复制开稿指令</button>
               </div>
             </div>
           </div>
@@ -465,6 +552,7 @@
         subEl.innerHTML = rest.map(t => {
           const col = colMap[t.columnId] || { name: t.columnId, color: '#64748b' };
           const st = states[t.id] || '';
+          const pk = registerPrompt('p-' + t.id, t.prompt);
           return `
             <div class="card ${st === 'picked' ? 'status-picked' : ''} ${st === 'skip' ? 'status-skip' : ''}">
               <div class="card-top">
@@ -478,7 +566,7 @@
                 <div class="card-detail-body">
                   <div><strong>事实：</strong>${t.summary}</div>
                   <div><strong>爆点：</strong>${t.whyViral}</div>
-                  <div class="tags">${t.tags.map(tg => `<span class="tag">#${tg}</span>`).join('')}</div>
+                  <div class="tags">${t.tags.map(tg => `<span class="tag" onclick="jumpSearch('${tg.replace(/'/g, '')}')">#${tg}</span>`).join('')}</div>
                 </div>
               </details>
               <div class="card-actions">
@@ -486,7 +574,7 @@
                   <button class="btn btn-xs btn-pick ${st === 'picked' ? 'on' : ''}" onclick="saveState('${t.id}','picked')">${st === 'picked' ? '✅ 要拍' : '☆ 要拍'}</button>
                   <button class="btn btn-xs" onclick="saveState('${t.id}','skip')">跳过</button>
                 </div>
-                <button class="btn btn-xs btn-primary" onclick='copyText(${JSON.stringify(t.prompt)})'>📋 复制开稿</button>
+                <button class="btn btn-xs btn-primary" onclick="copyByKey('${pk}')">📋 复制开稿</button>
               </div>
             </div>
           `;
@@ -498,6 +586,7 @@
       document.getElementById('sideHistoryList').innerHTML = hist.map((h, i) => {
         const hid = `hist-${b.date}-${i}`;
         const st = states[hid] || '';
+        const hk = registerPrompt('p-' + hid, h.prompt);
         return `
           <div class="timeline-item">
             <div class="tl-head">
@@ -508,22 +597,31 @@
             <div class="tl-pitch">${h.pitch}</div>
             <div class="tl-actions">
               <button class="btn btn-xs btn-pick ${st === 'picked' ? 'on' : ''}" onclick="saveState('${hid}','picked')">${st === 'picked' ? '✅ 要拍' : '☆ 标记'}</button>
-              <button class="btn btn-xs btn-primary" onclick='copyText(${JSON.stringify(h.prompt)})'>📋 开稿</button>
+              <button class="btn btn-xs btn-primary" onclick="copyByKey('${hk}')">📋 开稿</button>
             </div>
           </div>
         `;
       }).join('');
 
-      // Sidebar: This Week Plan
+      // Sidebar: This Week Plan (now clickable!)
       const thisWeek = D.pipeline.nextWeeksPlan[0];
-      document.getElementById('sideWeekPlan').innerHTML = thisWeek.items.map(it => {
+      document.getElementById('sideWeekPlan').innerHTML = thisWeek.items.map((it, idx) => {
         const col = colMap[it.columnId] || { name: '', color: '#64748b' };
+        const pid = `w0-${idx}`;
+        const sb = planStateBadge(pid);
+        const pk = registerPrompt('plan-' + pid, `按 VIDEO_PRODUCTION_SOP.md 规范，帮我开写本周排期选题（归属《${col.name}》，约 5 分钟 / 1350 字）：${it.title}`);
         return `
           <div class="week-mini-item">
-            <span class="day-pill" style="background:${col.color}">${it.day}</span>
-            <div>
-              <div style="font-weight:700;color:#e2e8f0;">${it.title}</div>
-              <div style="font-size:11px;color:var(--muted);margin-top:2px;">${col.name}</div>
+            <div class="week-mini-top">
+              <span class="day-pill" style="background:${col.color}">${it.day}</span>
+              <div>
+                <div style="font-weight:700;color:#e2e8f0;">${it.title}</div>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px;">${col.name}</div>
+              </div>
+            </div>
+            <div class="tl-actions">
+              <button class="btn btn-xs ${sb.cls}" onclick="cyclePlanState('${pid}')">${sb.label}</button>
+              <button class="btn btn-xs btn-primary" onclick="copyByKey('${pk}')">📋 开稿</button>
             </div>
           </div>
         `;
@@ -532,8 +630,8 @@
 
     function renderPlan() {
       document.getElementById('columnsMatrix').innerHTML = D.columns.map(c => `
-        <div class="col-card" style="border-top-color:${c.color}">
-          <h4>${c.name}</h4>
+        <div class="col-card" style="border-top-color:${c.color}" onclick="jumpToColumn('${c.id}')">
+          <h4><span>${c.name}</span><span style="font-size:11px;color:var(--cyan);">查看选题 →</span></h4>
           <div class="meta">固定日：${c.day} ｜ 体量：${c.duration}</div>
           <div style="font-size:13px;color:var(--text-2);">${c.role}</div>
         </div>
@@ -543,24 +641,65 @@
       document.getElementById('statusKanban').innerHTML = `
         <div class="lane">
           <h4>✅ 已发成品（归入主页合集）<span>${p.published.length}</span></h4>
-          ${p.published.map(x => `<div class="lane-item"><strong>${x.title}</strong><div class="sub">${(colMap[x.columnId]||{}).name || ''} · ${x.note}</div></div>`).join('')}
+          ${p.published.map((x, i) => {
+            const pk = registerPrompt('pub-' + i, `结合我已经发布的《${x.title}》，帮我策划一条续集或评论区互动引流话题，归属《${(colMap[x.columnId]||{}).name || ''}》。`);
+            return `<div class="lane-item">
+              <strong>${x.title}</strong>
+              <div class="sub">${(colMap[x.columnId]||{}).name || ''} · ${x.note}</div>
+              <div class="lane-actions"><span style="font-size:11px;color:var(--green);">已上线</span><button class="btn btn-xs" onclick="copyByKey('${pk}')">📋 策划续集</button></div>
+            </div>`;
+          }).join('')}
         </div>
         <div class="lane">
           <h4>🚀 手头待发成品<span>${p.readyToPublish.length}</span></h4>
-          ${p.readyToPublish.map(x => `<div class="lane-item"><strong>${x.title}</strong><div class="sub">${x.file}<br/>${x.note}</div></div>`).join('')}
+          ${p.readyToPublish.map((x, i) => {
+            const pid = `ready-${i}`;
+            const sb = planStateBadge(pid);
+            const pk = registerPrompt('rdy-' + i, `帮我为成品《${x.title}》（${x.file}）生成抖音/视频号/小红书的分平台爆款标题、简介、置顶评论钩子和话题标签（零涉赌词）。`);
+            return `<div class="lane-item ${planStates[pid] === 'done' ? 'done-item' : ''}">
+              <strong>${x.title}</strong>
+              <div class="sub">${x.file}<br/>${x.note}</div>
+              <div class="lane-actions">
+                <button class="btn btn-xs ${sb.cls}" onclick="cyclePlanState('${pid}')">${sb.label}</button>
+                <button class="btn btn-xs btn-primary" onclick="copyByKey('${pk}')">📋 生成发布文案</button>
+              </div>
+            </div>`;
+          }).join('')}
         </div>
         <div class="lane">
           <h4>📝 手头存稿 / 待升级<span>${p.draftsOnHand.length}</span></h4>
-          ${p.draftsOnHand.map(x => `<div class="lane-item"><strong>${x.title}</strong><div class="sub">${x.file}<br/>${x.note}</div></div>`).join('')}
+          ${p.draftsOnHand.map((x, i) => {
+            const pid = `draft-${i}`;
+            const sb = planStateBadge(pid);
+            const pk = registerPrompt('drf-' + i, `按 VIDEO_PRODUCTION_SOP.md 规范，帮我把存稿《${x.title}》（${x.file}）升级/精简成适合抖音和视频号的 5 分钟快节奏爆款脚本。`);
+            return `<div class="lane-item ${planStates[pid] === 'done' ? 'done-item' : ''}">
+              <strong>${x.title}</strong>
+              <div class="sub">${x.file}<br/>${x.note}</div>
+              <div class="lane-actions">
+                <button class="btn btn-xs ${sb.cls}" onclick="cyclePlanState('${pid}')">${sb.label}</button>
+                <button class="btn btn-xs btn-primary" onclick="copyByKey('${pk}')">📋 升级开写</button>
+              </div>
+            </div>`;
+          }).join('')}
         </div>
       `;
 
-      document.getElementById('weeksGrid').innerHTML = p.nextWeeksPlan.map(w => `
+      document.getElementById('weeksGrid').innerHTML = p.nextWeeksPlan.map((w, wi) => `
         <div class="lane">
           <h4>${w.week}</h4>
-          ${w.items.map(it => {
+          ${w.items.map((it, ii) => {
             const col = colMap[it.columnId] || { name: '', color: '#64748b' };
-            return `<div class="lane-item"><span class="badge" style="background:${col.color};margin-right:6px;">${it.day}</span><strong>${it.title}</strong><div class="sub">${col.name}</div></div>`;
+            const pid = `w${wi}-${ii}`;
+            const sb = planStateBadge(pid);
+            const pk = registerPrompt('wk-' + pid, `按 VIDEO_PRODUCTION_SOP.md 规范，帮我开写排期选题（归属《${col.name}》，约 5 分钟 / 1350 字）：${it.title}，先核查权威史实与数据再出稿。`);
+            return `<div class="lane-item ${planStates[pid] === 'done' ? 'done-item' : ''}">
+              <div><span class="badge" style="background:${col.color};margin-right:6px;">${it.day}</span><strong>${it.title}</strong></div>
+              <div class="sub">栏目：${col.name}</div>
+              <div class="lane-actions">
+                <button class="btn btn-xs ${sb.cls}" onclick="cyclePlanState('${pid}')">${sb.label}</button>
+                <button class="btn btn-xs btn-primary" onclick="copyByKey('${pk}')">📋 复制开稿</button>
+              </div>
+            </div>`;
           }).join('')}
         </div>
       `).join('');
@@ -569,17 +708,26 @@
     function renderWatchlist() {
       const w = D.watchlist;
       document.getElementById('watchlistContainer').innerHTML = `
-        <div class="watch-box">
-          <h4>🏆 核心巡航联赛</h4>
-          <div class="watch-pills">${w.coreLeagues.map(x => `<span class="watch-pill">${x}</span>`).join('')}</div>
+        <div class="watch-box" style="border-color:rgba(245,158,11,0.35);">
+          <h4>⚡ 快速调整你的关注雷达</h4>
+          <p style="font-size:12.5px;color:var(--muted);">输入想新增或取消关注的球队、人物、话题，点击按钮复制指令后发回 Antigravity，次日 08:00 云端巡航自动生效。</p>
+          <div class="watch-builder">
+            <input type="text" id="watchInput" placeholder="例如：加关注阿森纳、温格、冬窗转会..." />
+            <button class="btn btn-hero" onclick="copyWatchUpdate('add')">➕ 生成新增指令</button>
+            <button class="btn" onclick="copyWatchUpdate('remove')">➖ 生成移除指令</button>
+          </div>
         </div>
         <div class="watch-box">
-          <h4>🔥 重点盯防俱乐部</h4>
-          <div class="watch-pills">${w.priorityClubs.map(x => `<span class="watch-pill">${x}</span>`).join('')}</div>
+          <h4>🏆 核心巡航联赛 <span class="section-hint">点击标签可搜索今日相关选题</span></h4>
+          <div class="watch-pills">${w.coreLeagues.map(x => `<button class="watch-pill" onclick="jumpSearch('${x}')">${x}</button>`).join('')}</div>
         </div>
         <div class="watch-box">
-          <h4>⭐ 重点关注名帅 & 球星</h4>
-          <div class="watch-pills">${w.priorityFigures.map(x => `<span class="watch-pill">${x}</span>`).join('')}</div>
+          <h4>🔥 重点盯防俱乐部 <span class="section-hint">点击搜索</span></h4>
+          <div class="watch-pills">${w.priorityClubs.map(x => `<button class="watch-pill" onclick="jumpSearch('${x}')">${x}</button>`).join('')}</div>
+        </div>
+        <div class="watch-box">
+          <h4>⭐ 重点关注名帅 & 球星 <span class="section-hint">点击搜索</span></h4>
+          <div class="watch-pills">${w.priorityFigures.map(x => `<button class="watch-pill" onclick="jumpSearch('${x}')">${x}</button>`).join('')}</div>
         </div>
         <div class="watch-box">
           <h4>📡 爆款触发信号</h4>
@@ -590,7 +738,6 @@
         <div class="watch-box" style="border-color:rgba(239,68,68,0.4);">
           <h4>🛡️ 合规与史实铁律</h4>
           <p style="font-size:13.5px;color:#fca5a5;">${w.compliance}</p>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:8px;">随时告诉我增删球队/球星/话题，我改完 <code>workbench/watchlist.json</code> 后，次日 08:30 自动按新规则抓。</p>
         </div>
       `;
     }
