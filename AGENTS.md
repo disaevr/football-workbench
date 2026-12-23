@@ -23,7 +23,7 @@
 2. 若当前沙盒策略拦截直推 `main`（返回 `HTTP 403`），**不要停在待合并 PR 状态**，立即按以下已授权流程自动完成合入：
    ```bash
    BRANCH="daily-radar/YYYY-MM-DD"
-   git push -u origin "HEAD:refs/heads/${BRANCH}" --force-with-lease
+   git push origin "HEAD:refs/heads/${BRANCH}" --force
    PR_URL=$(gh pr create -R disaevr/football-workbench \
      --base main \
      --head "${BRANCH}" \
@@ -34,7 +34,7 @@
    - 如若遇到 GraphQL 写限制（`HTTP 403`），降级使用 REST API 创建并合并 PR（`POST repos/disaevr/football-workbench/pulls` + `PUT repos/disaevr/football-workbench/pulls/{pull_number}/merge`）。
 3. 合并后同步本地 `main` 并核验 GitHub Pages 构建状态：
    ```bash
-   git pull origin main
+   git fetch origin main && git reset --hard origin/main
    gh api repos/disaevr/football-workbench/pages/builds/latest --jq '{status, commit, updated_at}'
    ```
 4. 只有在 `main` 已包含本次提交且 Pages 构建触发（`building` 或 `built`）后，才向用户确认“已推送上线”。
